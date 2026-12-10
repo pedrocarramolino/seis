@@ -388,6 +388,40 @@ ol {
   }
 }
 
+/* Enlace de descarga: como la firma «ALEJANDRO MÁS» de la contracubierta */
+.download {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+  color: var(--black);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.download__label {
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-thickness: 1.6px;
+  text-underline-offset: 4px;
+}
+.download__meta {
+  font-weight: 400;
+  font-size: 11px;
+  color: var(--white);
+}
+.download:hover .download__label,
+.download:focus-visible .download__label {
+  color: var(--white);
+}
+.download:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 6px;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -487,6 +521,14 @@ ol {
   .cycle__icon {
     width: 36px;
     height: 36px;
+  }
+
+  .download {
+    position: absolute;
+    left: 5vw;
+    bottom: 6vh;
+    margin: 0;
+    justify-content: flex-start;
   }
 
   .stage {

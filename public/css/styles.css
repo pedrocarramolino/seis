@@ -1,0 +1,511 @@
+/* ==========================================================================
+   SEIS · La suerte del trompetista
+   Identidad tomada de la cubierta del libro:
+   - Naranja #E2552D, negro puro y blanco. Planos, sin degradados ni sombras.
+   - Anton para titulares; Fira Sans (Light, Regular, Medium, Black) para texto.
+   - Dados de esquinas redondeadas, ligeramente girados.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Anton";
+  src: url("/fonts/anton-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fira Sans";
+  src: url("/fonts/fira-sans-300.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fira Sans";
+  src: url("/fonts/fira-sans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fira Sans";
+  src: url("/fonts/fira-sans-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fira Sans";
+  src: url("/fonts/fira-sans-900.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+
+:root {
+  --orange: #e2552d;
+  --black: #000;
+  --white: #fff;
+
+  --display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --text: "Fira Sans", system-ui, -apple-system, sans-serif;
+
+  --die: clamp(104px, min(38vw, 20svh), 200px);
+  --tilt: -12deg;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+p,
+h1,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Composición ---------- */
+
+.app {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+}
+
+.stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(8px, 2svh, 24px);
+  padding: calc(var(--safe-top) + clamp(20px, 5svh, 56px)) calc(var(--safe-right) + 24px)
+    clamp(18px, 3svh, 32px) calc(var(--safe-left) + 24px);
+  text-align: center;
+}
+
+/* ---------- Cabecera ---------- */
+
+.masthead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(64px, min(26vw, 13svh), 168px);
+  line-height: 0.86;
+  letter-spacing: 0.005em;
+  color: var(--white);
+}
+
+.subtitle {
+  margin-top: 0.35em;
+  font-family: var(--display);
+  font-size: clamp(20px, min(6.4vw, 3.6svh), 36px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.subtitle__a {
+  color: var(--white);
+}
+.subtitle__b {
+  color: var(--orange);
+}
+
+/* ---------- Dado ---------- */
+
+.table {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: calc(var(--die) * 1.45);
+}
+
+.die {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  width: var(--die);
+  height: var(--die);
+  cursor: pointer;
+  transform: rotate(var(--tilt));
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  border-radius: 16%;
+}
+.die:disabled {
+  cursor: default;
+}
+.die:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 14px;
+}
+
+.die__toss {
+  display: block;
+  width: 100%;
+  height: 100%;
+  perspective: calc(var(--die) * 5);
+}
+
+.die__cube {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.die__face,
+.die__core {
+  position: absolute;
+  inset: 0;
+  border-radius: 16%;
+  background: var(--orange);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.die__face svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* Sombreado plano para leer el volumen durante el giro; en reposo es 0. */
+.die__face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--black);
+  opacity: var(--shade, 0);
+  pointer-events: none;
+}
+/* Núcleo interior que tapa los huecos de las aristas redondeadas */
+.die__core {
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
+}
+
+/* Pequeña negación al pulsar cuando ya se ha jugado hoy */
+.die.is-nudge {
+  animation: nudge 420ms var(--ease-out);
+}
+@keyframes nudge {
+  0%,
+  100% {
+    transform: rotate(var(--tilt));
+  }
+  30% {
+    transform: rotate(calc(var(--tilt) - 4deg));
+  }
+  65% {
+    transform: rotate(calc(var(--tilt) + 2deg));
+  }
+}
+
+/* ---------- Mensajes ---------- */
+
+.message {
+  min-height: 4.2em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: min(100%, 34rem);
+  text-wrap: balance;
+}
+
+.message__result {
+  font-family: var(--display);
+  font-size: clamp(26px, min(8vw, 4.4svh), 44px);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.message__result em {
+  font-style: normal;
+  color: var(--orange);
+}
+
+.message__note {
+  font-weight: 300;
+  font-size: clamp(16px, 4.4vw, 20px);
+  line-height: 1.35;
+  color: var(--white);
+  white-space: pre-line;
+}
+
+.is-entering {
+  animation: enter 600ms var(--ease-out) both;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Progreso (Día X de 6) ---------- */
+
+.progress-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.rule {
+  display: block;
+  width: 56px;
+  height: 1.6px;
+  background: var(--orange);
+}
+
+.day {
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---------- Panel naranja (contracubierta) ---------- */
+
+.panel {
+  position: relative;
+  overflow: hidden;
+  background: var(--orange);
+  color: var(--white);
+  padding: 22px calc(var(--safe-right) + 28px) calc(var(--safe-bottom) + 24px)
+    calc(var(--safe-left) + 28px);
+}
+
+.panel__mark {
+  display: none;
+}
+
+.kicker {
+  font-weight: 500;
+  font-size: 9px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.cycle {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.cycle__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-weight: 900;
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.cycle__icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  transform-origin: center;
+}
+.cycle__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cycle__label {
+  color: var(--white);
+  transition: color 400ms ease;
+}
+.cycle__item.is-pending .cycle__label {
+  color: var(--black);
+}
+
+.cycle__item.is-new .cycle__icon {
+  animation: pop 520ms var(--ease-out) both;
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.6) rotate(-20deg);
+  }
+  60% {
+    transform: scale(1.12) rotate(4deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.noscript {
+  position: fixed;
+  inset: auto 0 0;
+  padding: 16px;
+  background: var(--orange);
+  text-align: center;
+}
+
+/* ---------- Pantallas pequeñas (iPhone SE y similares) ---------- */
+
+@media (max-height: 600px) and (max-width: 600px) {
+  .cycle__icon {
+    width: 26px;
+    height: 26px;
+  }
+  .panel {
+    padding-top: 16px;
+  }
+}
+
+/* ---------- Tableta horizontal y ordenador: el pliego de la cubierta ---------- */
+
+@media (min-width: 860px) and (min-aspect-ratio: 1/1) {
+  :root {
+    --die: clamp(150px, 22vh, 240px);
+  }
+
+  .app {
+    flex-direction: row;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .panel {
+    order: -1;
+    flex: 0 0 46%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6vh 5vw;
+  }
+
+  /* El gran dado recortado de la contracubierta */
+  .panel__mark {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 62%;
+    aspect-ratio: 1;
+    transform: translate(18%, -52%) rotate(-14deg);
+    border: max(10px, 1.7vw) solid var(--white);
+    border-radius: 16%;
+  }
+  .panel__mark::before,
+  .panel__mark::after {
+    content: "";
+    position: absolute;
+    width: 18%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--white);
+    left: 18%;
+    bottom: 12%;
+  }
+  .panel__mark::after {
+    left: auto;
+    right: 18%;
+  }
+
+  .kicker {
+    font-size: 10px;
+    margin-bottom: 28px;
+  }
+
+  .cycle {
+    margin: 0;
+    max-width: 420px;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 40px;
+  }
+  .cycle__item {
+    flex-direction: row;
+    font-size: 15px;
+    gap: 18px;
+  }
+  .cycle__icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .stage {
+    flex: 1;
+    justify-content: center;
+    gap: 4vh;
+    padding: 6vh 4vw;
+  }
+  .table {
+    flex: 0 0 auto;
+  }
+}
+
+/* ---------- Movimiento reducido ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .is-entering,
+  .cycle__item.is-new .cycle__icon,
+  .die.is-nudge {
+    animation: none;
+  }
+}

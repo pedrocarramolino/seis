@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>SEIS · La suerte del trompetista</title>
+    <meta
+      name="description"
+      content="Un dado, seis números, uno cada día. La extensión digital de La suerte del trompetista."
+    />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- iPhone: instalable en la pantalla de inicio -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="SEIS" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/fira-sans-300.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/fira-sans-900.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script type="module" src="/js/app.js"></script>
+  </head>
+  <body>
+    <main class="app">
+      <!-- Cara frontal de la cubierta: fondo negro, título y dado -->
+      <section class="stage">
+        <header class="masthead">
+          <h1 class="title">SEIS</h1>
+          <p class="subtitle">
+            <span class="subtitle__a">La suerte</span>
+            <span class="subtitle__b">del trompetista</span>
+          </p>
+        </header>
+
+        <div class="table">
+          <button class="die" type="button" aria-label="Lanzar el dado" disabled>
+            <span class="die__toss">
+              <span class="die__cube"></span>
+            </span>
+          </button>
+        </div>
+
+        <div class="message" aria-live="polite">
+          <p class="message__result" hidden></p>
+          <p class="message__note"></p>
+        </div>
+
+        <footer class="progress-label">
+          <span class="rule" aria-hidden="true"></span>
+          <p class="day"></p>
+        </footer>
+      </section>
+
+      <!-- Contracubierta: panel naranja con la leyenda de los seis números -->
+      <aside class="panel" aria-label="Ciclo actual">
+        <span class="panel__mark" aria-hidden="true"></span>
+        <p class="kicker">Ciclo actual</p>
+        <ol class="cycle"></ol>
+      </aside>
+    </main>
+
+    <noscript>
+      <p class="noscript">SEIS necesita JavaScript para lanzar el dado.</p>
+    </noscript>
+  </body>
+</html>

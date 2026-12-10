@@ -74,9 +74,24 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Pantalla fija, como una app: nada se desplaza ni rebota al deslizar el dedo */
+html,
 body {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
   overscroll-behavior: none;
+  touch-action: none;
+}
+
+body {
   -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+a,
+button {
+  touch-action: manipulation;
 }
 
 p,
@@ -93,9 +108,8 @@ ol {
 /* ---------- Composición ---------- */
 
 .app {
-  height: 100vh;
-  height: 100dvh;
-  min-height: 520px;
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
 }
@@ -252,20 +266,29 @@ ol {
 
 /* ---------- Mensajes ---------- */
 
+/* El hueco del mensaje se reserva siempre a su tamaño máximo (con resultado,
+   rutina, descripción y nota), para que el dado no cambie de tamaño ni nada
+   se desplace al aparecer el resultado. */
 .message {
-  min-height: 4.2em;
+  --fs-result: clamp(26px, min(8vw, 4.4svh), 44px);
+  --fs-small: 14px;
+  --fs-note: clamp(16px, 4.4vw, 20px);
+  --gap-msg: 10px;
+  min-height: calc(
+    var(--fs-result) + var(--fs-small) * 2.5 + var(--fs-note) * 2.7 + var(--gap-msg) * 2.5
+  );
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: var(--gap-msg);
   max-width: min(100%, 34rem);
   text-wrap: balance;
 }
 
 .message__result {
   font-family: var(--display);
-  font-size: clamp(26px, min(8vw, 4.4svh), 44px);
+  font-size: var(--fs-result);
   line-height: 1;
   text-transform: uppercase;
   color: var(--white);
@@ -277,23 +300,24 @@ ol {
 
 .message__routine {
   font-weight: 900;
-  font-size: 14px;
+  font-size: var(--fs-small);
+  line-height: 1.2;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--orange);
 }
 
 .message__focus {
-  margin-top: -6px;
+  margin-top: calc(var(--gap-msg) * -0.5);
   font-weight: 400;
-  font-size: 14px;
+  font-size: var(--fs-small);
   line-height: 1.3;
   color: var(--white);
 }
 
 .message__note {
   font-weight: 300;
-  font-size: clamp(16px, 4.4vw, 20px);
+  font-size: var(--fs-note);
   line-height: 1.35;
   color: var(--white);
   white-space: pre-line;
@@ -356,7 +380,8 @@ ol {
   font-size: 9px;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  margin-bottom: 12px;
+  max-width: 420px;
+  margin: 0 auto 12px;
 }
 
 .cycle {
@@ -485,16 +510,9 @@ ol {
     font-size: clamp(56px, 11svh, 72px);
   }
   .message {
-    gap: 6px;
-  }
-  .message__result {
-    font-size: 26px;
-  }
-  .message__focus {
-    margin-top: -3px;
-  }
-  .message__note {
-    font-size: 15px;
+    --fs-result: 26px;
+    --fs-note: 15px;
+    --gap-msg: 6px;
   }
   .progress-label {
     gap: 10px;
@@ -528,26 +546,73 @@ ol {
   }
 }
 
-/* ---------- Tableta horizontal y ordenador: el pliego de la cubierta ---------- */
+/* ---------- Tableta y móvil en vertical con mucho alto: descripciones ---------- */
 
-@media (min-width: 860px) and (min-aspect-ratio: 1/1) {
+@media (min-width: 600px) and (min-height: 900px) and (max-aspect-ratio: 1/1) {
+  .message {
+    --fs-result: clamp(44px, 5vh, 60px);
+    --fs-small: 17px;
+    --fs-note: 22px;
+    --gap-msg: 12px;
+  }
+  .day {
+    font-size: 15px;
+  }
+  .panel {
+    padding-top: 28px;
+  }
+  .kicker {
+    font-size: 11px;
+    max-width: 520px;
+    margin-bottom: 20px;
+  }
+  .cycle {
+    max-width: 520px;
+    gap: 20px 40px;
+  }
+  .cycle__item {
+    font-size: 16px;
+    gap: 16px;
+  }
+  .cycle__icon {
+    width: 38px;
+    height: 38px;
+  }
+  .cycle__focus {
+    font-size: 13px;
+  }
+  .download {
+    margin-top: 22px;
+  }
+  .download__label {
+    font-size: 15px;
+  }
+  .cycle__focus {
+    display: block;
+    white-space: pre-line;
+    line-height: 1.3;
+  }
+}
+
+/* ---------- Horizontal (móvil girado, tableta, ordenador): el pliego de la cubierta ----------
+   Todo se mide en alto de pantalla, así el conjunto cabe siempre sin desplazarse. */
+
+@media (min-aspect-ratio: 1/1) and (min-width: 560px) {
   :root {
-    --die: clamp(150px, 22vh, 240px);
+    --die: clamp(64px, 24vh, 240px);
   }
 
   .app {
     flex-direction: row;
-    height: 100vh;
-    height: 100dvh;
   }
 
   .panel {
     order: -1;
-    flex: 0 0 46%;
+    flex: 0 0 44%;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    padding: 6vh 5vw;
+    padding: clamp(16px, 6vh, 64px) calc(var(--safe-right) + 4vw) clamp(16px, 6vh, 64px)
+      calc(var(--safe-left) + 5vw);
   }
 
   /* El gran dado recortado de la contracubierta */
@@ -556,10 +621,10 @@ ol {
     position: absolute;
     top: 0;
     right: 0;
-    width: 62%;
+    width: min(62%, 50vh);
     aspect-ratio: 1;
     transform: translate(18%, -52%) rotate(-14deg);
-    border: max(10px, 1.7vw) solid var(--white);
+    border: clamp(6px, 1.9vh, 16px) solid var(--white);
     border-radius: 16%;
   }
   .panel__mark::before,
@@ -578,47 +643,74 @@ ol {
     right: 18%;
   }
 
+  /* Leyenda centrada en vertical; la descarga, abajo como la firma del autor */
   .kicker {
-    font-size: 10px;
-    margin-bottom: 28px;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: auto;
+    font-size: clamp(8px, 1.2vh, 10px);
+    margin-bottom: clamp(10px, 3vh, 28px);
   }
 
   .cycle {
     margin: 0;
-    max-width: 420px;
-    gap: 22px 40px;
-  }
-  .cycle__focus {
-    display: block;
-    white-space: pre-line;
-    line-height: 1.3;
+    max-width: 440px;
+    gap: clamp(6px, 2.6vh, 22px) clamp(16px, 3vw, 40px);
   }
   .cycle__item {
-    font-size: 15px;
-    gap: 18px;
+    font-size: clamp(10.5px, 1.75vh, 15px);
+    gap: clamp(8px, 1.8vh, 18px);
   }
   .cycle__icon {
-    width: 36px;
-    height: 36px;
+    width: clamp(20px, 4.2vh, 36px);
+    height: clamp(20px, 4.2vh, 36px);
   }
 
   .download {
-    position: absolute;
-    left: 5vw;
-    bottom: 6vh;
-    margin: 0;
+    margin-top: auto;
+    padding-top: 12px;
     justify-content: flex-start;
   }
 
   .stage {
-    flex: 1;
-    justify-content: center;
-    gap: 4vh;
-    padding: 6vh 4vw;
+    gap: clamp(6px, 2.6vh, 32px);
+    padding: calc(var(--safe-top) + clamp(14px, 6vh, 64px)) calc(var(--safe-right) + 4vw)
+      clamp(14px, 5vh, 56px) 4vw;
   }
-  .table {
-    flex: 0 0 auto;
-    height: calc(var(--die) * 1.45);
+  .title {
+    font-size: clamp(40px, 15vh, 150px);
+  }
+  .subtitle {
+    font-size: clamp(14px, 3.6vh, 32px);
+  }
+  .message {
+    --fs-result: clamp(18px, 4.6vh, 44px);
+    --fs-small: clamp(11px, 1.8vh, 14px);
+    --fs-note: clamp(13px, 2.3vh, 20px);
+    --gap-msg: clamp(4px, 1.2vh, 10px);
+  }
+  .progress-label {
+    gap: clamp(6px, 1.6vh, 14px);
+  }
+  .day {
+    font-size: clamp(11px, 1.6vh, 13px);
+  }
+}
+
+/* Móvil girado: panel estrecho, leyenda en una sola columna */
+@media (min-aspect-ratio: 1/1) and (min-width: 560px) and (max-width: 799px) {
+  .cycle {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Descripciones en la leyenda solo si hay alto suficiente */
+@media (min-aspect-ratio: 1/1) and (min-width: 560px) and (min-height: 620px) {
+  .cycle__focus {
+    display: block;
+    white-space: pre-line;
+    line-height: 1.3;
   }
 }
 

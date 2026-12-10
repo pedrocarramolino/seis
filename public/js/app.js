@@ -305,6 +305,10 @@ addEventListener("storage", (e) => {
   }
 });
 
+// Pantalla fija: sin desplazamiento, rebote ni zoom al deslizar o pellizcar (iOS)
+document.addEventListener("touchmove", (e) => e.preventDefault(), { passive: false });
+document.addEventListener("gesturestart", (e) => e.preventDefault());
+
 buildCube();
 buildCycle();
 refresh({ mode: "entering" });

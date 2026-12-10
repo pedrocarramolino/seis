@@ -17,11 +17,13 @@ const dieBtn = $(".die");
 const toss = $(".die__toss");
 const cube = $(".die__cube");
 const resultEl = $(".message__result");
+const routineEl = $(".message__routine");
 const noteEl = $(".message__note");
 const dayEl = $(".day");
 const cycleEl = $(".cycle");
 
-const WORDS = ["Uno", "Dos", "Tres", "Cuatro", "Cinco", "Seis"];
+// Rutinas del libro, en el orden de la contracubierta y del índice
+const ROUTINES = ["Sonido", "Articulación", "Registro grave", "Agilidad", "Legato", "Registro agudo"];
 const TEXT = {
   idle: "Pulsa el dado para probar tu suerte",
   result: (n) => `Tu número de hoy es el <em>${n}</em>`,
@@ -57,7 +59,7 @@ function buildCube() {
   for (const n of FACES) {
     const face = document.createElement("span");
     face.className = "die__face";
-    face.style.transform = `${FACE_GEOMETRY[n].place} translateZ(calc(var(--die) / 2))`;
+    face.style.transform = `${FACE_GEOMETRY[n].place} translateZ(calc(var(--die-fit) / 2))`;
     face.appendChild(faceSVG(n, { body: "none", pip: "#fff" }));
     faces.push({ el: face, normal: FACE_GEOMETRY[n].normal });
     cube.appendChild(face);
@@ -145,7 +147,7 @@ function buildCycle() {
     icon.className = "cycle__icon";
     const label = document.createElement("span");
     label.className = "cycle__label";
-    label.textContent = WORDS[n - 1];
+    label.textContent = ROUTINES[n - 1];
     const sr = document.createElement("span");
     sr.className = "visually-hidden";
     li.append(icon, label, sr);
@@ -190,22 +192,26 @@ function renderMessage(state, today, mode) {
   const r = todaysRoll(state, today);
   if (!r) {
     resultEl.hidden = true;
+    routineEl.hidden = true;
     noteEl.textContent = TEXT.idle;
   } else {
     resultEl.hidden = false;
     resultEl.innerHTML = TEXT.result(r.n);
+    routineEl.hidden = false;
+    routineEl.textContent = `Rutina ${r.n}: ${ROUTINES[r.n - 1]}`;
     noteEl.textContent = mode === "fresh" ? "" : TEXT.already;
     noteEl.hidden = mode === "fresh";
   }
   if (!r) noteEl.hidden = false;
   if (mode !== "silent") {
     enter(resultEl);
+    enter(routineEl);
     enter(noteEl);
   }
   dayEl.textContent = `Día ${dayNumber(state, today)} de ${FACES.length}`;
   dieBtn.setAttribute(
     "aria-label",
-    r ? `Dado: hoy ha salido el ${r.n}` : "Lanzar el dado"
+    r ? `Dado: hoy ha salido el ${r.n}, ${ROUTINES[r.n - 1]}` : "Lanzar el dado"
   );
 }
 

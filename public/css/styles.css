@@ -151,7 +151,11 @@ ol {
   display: grid;
   place-items: center;
   width: 100%;
-  min-height: calc(var(--die) * 1.45);
+  flex: 1 1 0;
+  min-height: 96px;
+  /* El dado se ajusta al hueco libre: nunca invade título ni mensajes */
+  container-type: size;
+  --die-fit: min(var(--die), 64cqh, 70cqw);
 }
 
 .die {
@@ -161,8 +165,8 @@ ol {
   padding: 0;
   background: none;
   color: inherit;
-  width: var(--die);
-  height: var(--die);
+  width: var(--die-fit);
+  height: var(--die-fit);
   cursor: pointer;
   transform: rotate(var(--tilt));
   touch-action: manipulation;
@@ -182,7 +186,7 @@ ol {
   display: block;
   width: 100%;
   height: 100%;
-  perspective: calc(var(--die) * 5);
+  perspective: calc(var(--die-fit) * 5);
 }
 
 .die__cube {
@@ -265,6 +269,14 @@ ol {
   color: var(--orange);
 }
 
+.message__routine {
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
 .message__note {
   font-weight: 300;
   font-size: clamp(16px, 4.4vw, 20px);
@@ -317,7 +329,7 @@ ol {
   overflow: hidden;
   background: var(--orange);
   color: var(--white);
-  padding: 22px calc(var(--safe-right) + 28px) calc(var(--safe-bottom) + 24px)
+  padding: 18px calc(var(--safe-right) + 28px) calc(var(--safe-bottom) + 24px)
     calc(var(--safe-left) + 28px);
 }
 
@@ -330,33 +342,32 @@ ol {
   font-size: 9px;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .cycle {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 8px;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 14px;
   max-width: 420px;
   margin: 0 auto;
 }
 
 .cycle__item {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   font-weight: 900;
-  font-size: 10px;
-  letter-spacing: 0.02em;
+  font-size: 11.5px;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
 }
 
 .cycle__icon {
   flex: none;
-  width: 32px;
-  height: 32px;
+  width: 24px;
+  height: 24px;
   transform-origin: center;
 }
 .cycle__icon svg {
@@ -366,6 +377,7 @@ ol {
 }
 
 .cycle__label {
+  white-space: nowrap;
   color: var(--white);
   transition: color 400ms ease;
 }
@@ -394,7 +406,7 @@ ol {
   align-items: baseline;
   justify-content: center;
   gap: 10px;
-  margin-top: 18px;
+  margin-top: 14px;
   color: var(--black);
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
@@ -442,10 +454,27 @@ ol {
 
 /* ---------- Pantallas pequeñas (iPhone SE y similares) ---------- */
 
+@media (max-width: 359px) {
+  .panel {
+    padding-left: calc(var(--safe-left) + 20px);
+    padding-right: calc(var(--safe-right) + 20px);
+  }
+  .cycle {
+    gap: 8px 10px;
+  }
+  .cycle__item {
+    font-size: 10.5px;
+    gap: 8px;
+  }
+}
+
 @media (max-height: 600px) and (max-width: 600px) {
+  .cycle {
+    gap: 6px 16px;
+  }
   .cycle__icon {
-    width: 26px;
-    height: 26px;
+    width: 22px;
+    height: 22px;
   }
   .panel {
     padding-top: 16px;
@@ -510,11 +539,9 @@ ol {
   .cycle {
     margin: 0;
     max-width: 420px;
-    grid-template-columns: 1fr 1fr;
     gap: 22px 40px;
   }
   .cycle__item {
-    flex-direction: row;
     font-size: 15px;
     gap: 18px;
   }
@@ -539,6 +566,7 @@ ol {
   }
   .table {
     flex: 0 0 auto;
+    height: calc(var(--die) * 1.45);
   }
 }
 

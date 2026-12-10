@@ -280,7 +280,7 @@ ol {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: var(--gap-msg);
   max-width: min(100%, 34rem);
   text-wrap: balance;
@@ -360,6 +360,37 @@ ol {
   text-transform: uppercase;
 }
 
+/* ---------- Cajón del panel naranja ----------
+   Antes de tirar solo está el dado. Al salir el número, el panel sube desde
+   abajo (o entra desde la izquierda en horizontal) y el dado se recoloca. */
+
+.drawer {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 700ms var(--ease-out);
+}
+.drawer.is-open {
+  grid-template-rows: 1fr;
+}
+.drawer__inner {
+  min-height: 0;
+  overflow: hidden;
+}
+.drawer .panel {
+  transform: translateY(24px);
+  opacity: 0;
+  transition: transform 700ms var(--ease-out), opacity 500ms ease;
+}
+.drawer.is-open .panel {
+  transform: none;
+  opacity: 1;
+}
+.drawer.no-anim,
+.drawer.no-anim .panel {
+  transition: none;
+}
+
 /* ---------- Panel naranja (contracubierta) ---------- */
 
 .panel {
@@ -437,7 +468,7 @@ ol {
 }
 
 .cycle__item.is-new .cycle__icon {
-  animation: pop 520ms var(--ease-out) both;
+  animation: pop 520ms var(--ease-out) 600ms both;
 }
 @keyframes pop {
   0% {
@@ -606,9 +637,32 @@ ol {
     flex-direction: row;
   }
 
-  .panel {
+  .drawer {
     order: -1;
-    flex: 0 0 44%;
+    display: flex;
+    justify-content: flex-end;
+    flex: 0 0 0%;
+    overflow: hidden;
+    transition: flex-basis 700ms var(--ease-out);
+  }
+  .drawer.is-open {
+    flex-basis: 44%;
+  }
+  .drawer.no-anim {
+    transition: none;
+  }
+  .drawer__inner {
+    flex: none;
+    width: 44vw;
+    height: 100%;
+    overflow: visible;
+  }
+  .drawer .panel {
+    transform: translateX(-24px);
+  }
+
+  .panel {
+    height: 100%;
     display: flex;
     flex-direction: column;
     padding: clamp(16px, 6vh, 64px) calc(var(--safe-right) + 4vw) clamp(16px, 6vh, 64px)

@@ -22,6 +22,7 @@ const focusEl = $(".message__focus");
 const noteEl = $(".message__note");
 const dayEl = $(".day");
 const cycleEl = $(".cycle");
+const drawer = $(".drawer");
 
 // Rutinas del libro, en el orden de la contracubierta y del índice
 const ROUTINES = [
@@ -194,6 +195,19 @@ function renderCycle(state, today, animateNew = false) {
   }
 }
 
+/* ---------- Panel de rutinas ---------- */
+
+function setDrawer(open, animate = true) {
+  if (drawer.classList.contains("is-open") === open) return;
+  if (!animate) drawer.classList.add("no-anim");
+  drawer.classList.toggle("is-open", open);
+  drawer.inert = !open;
+  if (!animate) {
+    void drawer.offsetWidth;
+    drawer.classList.remove("no-anim");
+  }
+}
+
 /* ---------- Mensajes ---------- */
 
 function enter(el) {
@@ -250,6 +264,7 @@ function refresh({ mode = "silent" } = {}) {
   if (!rolling) setPose(FACE_GEOMETRY[r ? r.n : 1].show);
   renderCycle(state, currentDay);
   renderMessage(state, currentDay, mode);
+  if (!rolling) setDrawer(Boolean(r), mode !== "initial");
 }
 
 async function onDieClick() {
@@ -280,6 +295,7 @@ async function onDieClick() {
   renderCycle(state, currentDay, true);
   renderMessage(state, currentDay, "fresh");
   navigator.vibrate?.(12);
+  setTimeout(() => setDrawer(true), 450);
 }
 
 function scheduleMidnight() {
@@ -311,7 +327,7 @@ document.addEventListener("gesturestart", (e) => e.preventDefault());
 
 buildCube();
 buildCycle();
-refresh({ mode: "entering" });
+refresh({ mode: "initial" });
 dieBtn.disabled = false;
 dieBtn.addEventListener("click", onDieClick);
 document.addEventListener("visibilitychange", onWake);

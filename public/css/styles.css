@@ -482,40 +482,6 @@ ol {
   }
 }
 
-/* Enlace de descarga: como la firma «ALEJANDRO MÁS» de la contracubierta */
-.download {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 14px;
-  color: var(--black);
-  text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
-}
-.download__label {
-  font-weight: 900;
-  font-size: 13px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  text-decoration: underline;
-  text-decoration-thickness: 1.6px;
-  text-underline-offset: 4px;
-}
-.download__meta {
-  font-weight: 400;
-  font-size: 11px;
-  color: var(--white);
-}
-.download:hover .download__label,
-.download:focus-visible .download__label {
-  color: var(--white);
-}
-.download:focus-visible {
-  outline: 2px solid var(--black);
-  outline-offset: 6px;
-}
-
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -612,12 +578,6 @@ ol {
   .cycle__focus {
     font-size: 13px;
   }
-  .download {
-    margin-top: 22px;
-  }
-  .download__label {
-    font-size: 15px;
-  }
   .cycle__focus {
     display: block;
     white-space: pre-line;
@@ -697,7 +657,7 @@ ol {
     right: 18%;
   }
 
-  /* Leyenda centrada en vertical; la descarga, abajo como la firma del autor */
+  /* Leyenda centrada en vertical */
   .kicker {
     max-width: none;
     margin-left: 0;
@@ -708,7 +668,7 @@ ol {
   }
 
   .cycle {
-    margin: 0;
+    margin: 0 0 auto;
     max-width: 440px;
     gap: clamp(6px, 2.6vh, 22px) clamp(16px, 3vw, 40px);
   }
@@ -719,12 +679,6 @@ ol {
   .cycle__icon {
     width: clamp(20px, 4.2vh, 36px);
     height: clamp(20px, 4.2vh, 36px);
-  }
-
-  .download {
-    margin-top: auto;
-    padding-top: 12px;
-    justify-content: flex-start;
   }
 
   .stage {

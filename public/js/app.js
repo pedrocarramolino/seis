@@ -24,14 +24,14 @@ const dayEl = $(".day");
 const cycleEl = $(".cycle");
 const drawer = $(".drawer");
 
-// Rutinas del libro, en el orden de la contracubierta y del índice
+// Rutinas del libro: se llaman por su número; la descripción indica su foco
 const ROUTINES = [
-  { name: "Sonido", focus: "Centro de la nota · Respiración" },
-  { name: "Articulación", focus: "Doble picado · Estilo orquestal" },
-  { name: "Registro grave", focus: "Flexibilidad en el grave · Estilo barroco" },
-  { name: "Agilidad", focus: "Lenguaje jazz · Dedos y labios" },
-  { name: "Legato", focus: "Frase larga · Estilo romántico" },
-  { name: "Registro agudo", focus: "Resistencia · Fanfarria" },
+  { name: "Rutina 1", focus: "Centro de la nota · Respiración" },
+  { name: "Rutina 2", focus: "Doble picado · Estilo orquestal" },
+  { name: "Rutina 3", focus: "Flexibilidad en el grave · Estilo barroco" },
+  { name: "Rutina 4", focus: "Lenguaje jazz · Dedos y labios" },
+  { name: "Rutina 5", focus: "Frase larga · Estilo romántico" },
+  { name: "Rutina 6", focus: "Resistencia · Fanfarria" },
 ];
 const TEXT = {
   idle: "Pulsa el dado para probar tu suerte",
@@ -227,7 +227,7 @@ function renderMessage(state, today, mode) {
     resultEl.hidden = false;
     resultEl.innerHTML = TEXT.result(r.n);
     routineEl.hidden = false;
-    routineEl.textContent = `Rutina ${r.n}: ${ROUTINES[r.n - 1].name}`;
+    routineEl.textContent = ROUTINES[r.n - 1].name;
     focusEl.hidden = false;
     focusEl.textContent = ROUTINES[r.n - 1].focus;
     noteEl.textContent = mode === "fresh" ? "" : TEXT.already;
@@ -243,7 +243,7 @@ function renderMessage(state, today, mode) {
   dayEl.textContent = `Día ${dayNumber(state, today)} de ${FACES.length}`;
   dieBtn.setAttribute(
     "aria-label",
-    r ? `Dado: hoy ha salido el ${r.n}, ${ROUTINES[r.n - 1].name}` : "Lanzar el dado"
+    r ? `Dado: hoy ha salido el ${r.n}, ${ROUTINES[r.n - 1].name}: ${ROUTINES[r.n - 1].focus}` : "Lanzar el dado"
   );
 }
 

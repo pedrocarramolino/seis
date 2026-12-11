@@ -267,7 +267,7 @@ ol {
 /* ---------- Mensajes ---------- */
 
 /* El hueco del mensaje se reserva siempre a su tamaño máximo (con resultado,
-   rutina, descripción y nota), para que el dado no cambie de tamaño ni nada
+   rutina y nota), para que el dado no cambie de tamaño ni nada
    se desplace al aparecer el resultado. */
 .message {
   --fs-result: clamp(26px, min(8vw, 4.4svh), 44px);
@@ -275,7 +275,7 @@ ol {
   --fs-note: clamp(16px, 4.4vw, 20px);
   --gap-msg: 10px;
   min-height: calc(
-    var(--fs-result) + var(--fs-small) * 2.5 + var(--fs-note) * 2.7 + var(--gap-msg) * 2.5
+    var(--fs-result) + var(--fs-small) * 1.2 + var(--fs-note) * 2.7 + var(--gap-msg) * 2
   );
   display: flex;
   flex-direction: column;
@@ -305,14 +305,6 @@ ol {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--orange);
-}
-
-.message__focus {
-  margin-top: calc(var(--gap-msg) * -0.5);
-  font-weight: 400;
-  font-size: var(--fs-small);
-  line-height: 1.3;
-  color: var(--white);
 }
 
 .message__note {
@@ -447,22 +439,10 @@ ol {
 }
 
 .cycle__label {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
   white-space: nowrap;
   color: var(--white);
   transition: color 400ms ease;
 }
-/* Descripción de la rutina: solo donde hay sitio (pliego en pantalla ancha) */
-.cycle__focus {
-  display: none;
-  font-weight: 400;
-  font-size: 12px;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
 .cycle__item.is-pending .cycle__label {
   color: var(--black);
 }
@@ -574,14 +554,6 @@ ol {
   .cycle__icon {
     width: 38px;
     height: 38px;
-  }
-  .cycle__focus {
-    font-size: 13px;
-  }
-  .cycle__focus {
-    display: block;
-    white-space: pre-line;
-    line-height: 1.3;
   }
 }
 
@@ -710,15 +682,6 @@ ol {
 @media (min-aspect-ratio: 1/1) and (min-width: 560px) and (max-width: 799px) {
   .cycle {
     grid-template-columns: 1fr;
-  }
-}
-
-/* Descripciones en la leyenda solo si hay alto suficiente */
-@media (min-aspect-ratio: 1/1) and (min-width: 560px) and (min-height: 620px) {
-  .cycle__focus {
-    display: block;
-    white-space: pre-line;
-    line-height: 1.3;
   }
 }
 
